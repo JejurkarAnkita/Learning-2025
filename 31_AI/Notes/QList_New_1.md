@@ -87,6 +87,7 @@ Pruning  -> Remove useless neurons
 Weight Decay  -> L2
 
 Weight Decay is regularization technique, that penalizes large weight values during training. It encourages the model to keep weights small, reducing overfitting and improving generalization on unseen data.
+
 ---
 
 ## Q4. What is the bias-variance tradeoff?
@@ -116,6 +117,7 @@ Activation functions introduce *non-linearity* into neural networks, allowing th
 | **Tanh**    | (eˣ−e⁻ˣ)/(eˣ+e⁻ˣ) | (-1, 1)          | Hidden layers (older models) |
 
 **ReLU** is preferred in hidden layers because it's computationally cheap and avoids the vanishing gradient problem.
+
 ---
 
 What are activation functions? (ReLy, Sigmoid, Softmax. Tanh)
@@ -193,6 +195,10 @@ It's called "back" propagation because gradients flow from output layer back to 
 | **RMSProp**         | Adaptive learning rate; divides by running mean of squared gradients | Good for RNNs                        |
 
 **Adam** is the default choice for most deep learning tasks today.
+
+SGD: Takes steps based on the current slope. Step size is controlled by the learning rate.
+RMSProp: Adjusts step sizes depending on the recent gradients.
+Adam: Uses both gradient direction history (momentum) and adaptive step sizes.
 
 ---
 
