@@ -125,28 +125,41 @@ Activation function = "Decision maker of a neuron that decides how much informat
 to the next layer."
 OR
 Activation functions are used in neural networks to introduce non-linearity and help the model learn complex patterns. They decide whether and how strongly information should be passed to the next layer. Common activation functions are ReLU, Sigmoid, Tanh, and Softmax. ReLU is mostly used in hidden layers, Sigmoid for binary classification, and Softmax for multi-class classification.
-| ReLU (Rectified Linear Unit)(0 to co) | f(x) = max(0.x) | -ve values = 0, +ve = unchanged | Most used in hidden layers Memory: Ignore negatives. |
-Sigmoid (0 to 1)
-f(x) = 1/(1+
-e1-x)
-Converts any number into a value between 0 and 1
-Binary Classification, Mostly used in o/p layer Memory: Used for Yes/No predictions.
-Tanh(Hyperbolic
-Tangent)
-(-1 to 1)
 
-Similar to sigmoid nut o/p values from -1 to +1
-used in hidden layers
-Memory: Like Sigmoid but centered around 0.
-Softmax (Probabilities sum to 1)
+| Activation Function | Formula / Range | How It Works | Usage / Memory Trick |
+|---|---|---|---|
+| **ReLU (Rectified Linear Unit)** (0 to ∞) | `f(x) = max(0, x)` | Negative values = 0, Positive values = unchanged | Most used in hidden layers. **Memory:** Ignore negatives. |
+| **Sigmoid** (0 to 1) | `f(x) = 1 / (1 + e^(-x))` | Converts any number into a value between 0 and 1 | Used in binary classification, mostly in output layer. **Memory:** Used for Yes/No predictions. |
+| **Tanh (Hyperbolic Tangent)** (-1 to 1) | `f(x) = tanh(x)` | Similar to Sigmoid but output values range from -1 to +1 | Used in hidden layers. **Memory:** Like Sigmoid but centered around 0. |
+| **Softmax** (Probabilities sum to 1) | `f(xᵢ) = e^xᵢ / Σe^xⱼ` | Converts outputs into probabilities that add up to 100%. Example: Cat = 3%, Dog = 5%, Horse = 2% → Softmax: Cat = 30%, Dog = 50%, Horse = 20%. | Used in multi-class classification. **Memory:** Chooses one option from many classes. |
 
-It converts outputs into
-probabilities that add up to 100%.
-Ex- cat=3, Dog=5, Horse=2
-Softmax cat=11% Dog=81%
-Horse= 8% =100% choose Dog
-Used in multi-class classification
-Memory: Chooses one option from many classes.
+ReLU is preferred in hidden layers because it's computationally cheap and avoids the vanishing gradient problem.
+First what is gradient ?
+During training, a neural network learns by correcting its mistakes.
+Prediction → Error → Backpropagation → Update Weights
+The network uses a value called a gradient to decide:
+How much should I change this weight?
+Large gradient → big update
+Small gradient → small update
+* Zero gradient → no update
+What is the Vanishing Gradient Problem?
+Imagine a deep neural network:
+When training, the error travels backward from Output - Layer 4 → Layer 3 → Layer 2 - Layer 1.
+If the gradient keeps getting smaller at each layer:
+10
+0.1
+↓
+0.01
+↓
+0.001
+↓
+0.0001
+By the time it reaches Layer 1, it's almost zero.
+So Layer 1 learns almost nothing.
+This is called the Vanishing Gradient Problem.
+Sigmoid and tanh cause this cause value range is less mostly often -ve zero grad becomes zero easliy that's why ReLu useful
+
+Ans - The vanishing gradient problem occurs during backpropagation when gradients become extremely small as they move backward through many layers of a neural network. As a result, the earlier layers receive almost no updates and learn very slowly. Activation functions like Sigmoid and Tanh can cause this because their gradients are small. ReLU helps mitigate this problem because its gradient remains close to 1 for positive inputs.
 
 ---
 
