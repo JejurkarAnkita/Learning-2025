@@ -66,7 +66,27 @@ AI
 * Train longer
 * Add more relevant features
 * Reduce regularization
+---
 
+Regularization is a technique used to prevent overfitting by controlling the complexity of a machine learning model.
+It is a way to stop model from memorizing the training data
+
+L1 (Lasso) - pushes some feature weights to zero, effectively removing unimportant features
+L3 (Ridge) - Reduces the feature weights, but rarely make them exactly zero
+Dropout - Used in deep learning randomly disables neurons during training so that network does not become overly dependent on specific neurons
+
+Traditional ML -
+L1     -> Removes features
+L2     -> Shrinks weights
+Elastic Net  -> L1 + L2
+Random Forest -> Combines many models
+
+For Deep Learning
+Dropout  -> Temporarily remove neurons
+Pruning  -> Remove useless neurons
+Weight Decay  -> L2
+
+Weight Decay is regularization technique, that penalizes large weight values during training. It encourages the model to keep weights small, reducing overfitting and improving generalization on unseen data.
 ---
 
 ## Q4. What is the bias-variance tradeoff?
@@ -96,6 +116,37 @@ Activation functions introduce *non-linearity* into neural networks, allowing th
 | **Tanh**    | (eˣ−e⁻ˣ)/(eˣ+e⁻ˣ) | (-1, 1)          | Hidden layers (older models) |
 
 **ReLU** is preferred in hidden layers because it's computationally cheap and avoids the vanishing gradient problem.
+---
+
+What are activation functions? (ReLy, Sigmoid, Softmax. Tanh)
+Ans-
+Activation functions are like decision makers inside a neural network.
+Activation function = "Decision maker of a neuron that decides how much information should move
+to the next layer."
+OR
+Activation functions are used in neural networks to introduce non-linearity and help the model learn complex patterns. They decide whether and how strongly information should be passed to the next layer. Common activation functions are ReLU, Sigmoid, Tanh, and Softmax. ReLU is mostly used in hidden layers, Sigmoid for binary classification, and Softmax for multi-class classification.
+| ReLU (Rectified Linear Unit)(0 to co) | f(x) = max(0.x) | -ve values = 0, +ve = unchanged | Most used in hidden layers Memory: Ignore negatives. |
+Sigmoid (0 to 1)
+f(x) = 1/(1+
+e1-x)
+Converts any number into a value between 0 and 1
+Binary Classification, Mostly used in o/p layer Memory: Used for Yes/No predictions.
+Tanh(Hyperbolic
+Tangent)
+(-1 to 1)
+
+Similar to sigmoid nut o/p values from -1 to +1
+used in hidden layers
+Memory: Like Sigmoid but centered around 0.
+Softmax (Probabilities sum to 1)
+
+It converts outputs into
+probabilities that add up to 100%.
+Ex- cat=3, Dog=5, Horse=2
+Softmax cat=11% Dog=81%
+Horse= 8% =100% choose Dog
+Used in multi-class classification
+Memory: Chooses one option from many classes.
 
 ---
 
