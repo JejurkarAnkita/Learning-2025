@@ -247,6 +247,14 @@ Cross-validation is a technique to evaluate model performance on unseen data and
 
 **Why use it?** It makes better use of limited data and gives a more reliable estimate of generalization performance than a single validation set.
 
+| Point | K-Fold | Stratified K-Fold |
+|---|---|---|
+| **Data splitting** | Divides data into K folds | Divides data while maintaining class proportions |
+| **Class distribution** | May vary across folds | Maintains approximately the same distribution |
+| **Best for** | General datasets | Classification with imbalanced classes |
+| **Example** | 5 folds with random class distribution | Each fold has 90% No and 10% Yes |
+| **Main benefit** | Uses data efficiently for evaluation | More reliable evaluation for imbalanced classification |
+
 ---
 
 # 2. Generative AI
