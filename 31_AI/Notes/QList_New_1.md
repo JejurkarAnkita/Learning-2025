@@ -716,6 +716,29 @@ A **Vector Database** stores embedding vectors and enables fast *approximate nea
 
 **For NLP/RAG:** Cosine similarity is standard because it measures semantic direction regardless of document length.
 
+## Cosine Similarity vs Dot Product vs Euclidean Distance
+
+| Aspect | Cosine Similarity | Dot Product | Euclidean Distance |
+|---|---|---|---|
+| **Measures** | Angle between vectors | Product of vector values | Straight-line distance |
+| **Focus** | Direction | Direction + magnitude | Distance |
+| **Magnitude effect** | Ignores magnitude | Affected by magnitude | Affected by magnitude |
+| **Best value** | Higher = more similar | Higher = stronger similarity (when appropriate) | Lower = more similar |
+| **Range** | -1 to +1 | No fixed range | 0 to ∞ |
+| **Common use** | Semantic search, RAG | Vector search, recommendation | Clustering, similarity search |
+
+### Memory Trick
+
+- **Cosine** = Are vectors pointing in the same direction?
+- **Dot Product** = How aligned are they, considering their magnitude?
+- **Euclidean** = How far apart are they?
+
+### Interview Tip
+
+In RAG, cosine similarity is commonly used to compare query and document embeddings. Dot product is also popular, especially with normalized embeddings.
+
+**Important:** If vectors are normalized to unit length, cosine similarity and dot product give the same ranking.
+
 ---
 
 ## Q6. What is chunking? Fixed-size vs semantic chunking?
