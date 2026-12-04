@@ -630,3 +630,21 @@ CrewAI          = DELEGATE
 ```
 
 **Interview tip:** If asked which framework you would choose, first explain the problem requirements and then justify the framework based on its strengths. Avoid saying that one framework is always better than another.
+
+
+---
+
+Final interview-ready answer
+Question: If LangChain can integrate LLMs with applications, why do we need Semantic Kernel?
+
+"Both LangChain and Semantic Kernel can integrate LLMs with existing applications, connect APIs, execute functions, and build AI agents.
+
+However, their design philosophies are different.
+
+LangChain provides a broad ecosystem of reusable components for building LLM applications, particularly RAG pipelines, tool integrations, and agent workflows.
+
+Semantic Kernel is Microsoft's SDK designed to integrate AI capabilities into existing software applications. It provides a central Kernel that manages AI services, plugins, and functions.
+
+For example, if an organization already has a C#/.NET enterprise application and wants to add an AI copilot using its existing business services, Semantic Kernel provides a natural integration approach.
+
+So, I would choose based on the existing technology stack, application architecture, and requirements rather than saying one framework is always better."
