@@ -387,6 +387,14 @@ These are *sampling parameters* that control the randomness of generated output.
 
 This matters enormously for long documents, multi-turn conversations, and RAG systems.
 
+| Point | BPE | WordPiece | SentencePiece |
+|---|---|---|---|
+| **Main approach** | Frequent pair merging | Likelihood-based subword selection | Raw text tokenization framework |
+| **How it learns** | Merges most frequent pairs | Selects merges based on likelihood improvement | Uses BPE or Unigram |
+| **Word splitting** | Subwords | Subwords | Subwords |
+| **Special symbol** | No fixed continuation marker | `##` for continuation | `▁` for word boundary in common configurations |
+| **Example model** | GPT-2 | BERT | T5 |
+
 ---
 
 ## Q9. What is hallucination in LLMs? 🔑
