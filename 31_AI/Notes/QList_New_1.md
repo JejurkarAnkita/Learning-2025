@@ -785,6 +785,10 @@ In RAG, cosine similarity is commonly used to compare query and document embeddi
 
 <img width="1137" height="752" alt="image" src="https://github.com/user-attachments/assets/6dcfb74f-a77e-4ac0-956e-b073677cb5a6" />
 
+Sentence Transformers is a Python library that provides pretrained models to convert sentences or text into embeddings (vectors).
+
+Relationship: Sentence Transformer provides bi-encoder models (e.g., all-MiniLM-L6-v2) that independently convert queries and documents into vectors for semantic search.
+
 ---
 
 ## Q9. What is hybrid search? (BM25 + vector search)
