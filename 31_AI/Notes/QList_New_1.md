@@ -71,20 +71,21 @@ AI
 Regularization is a technique used to prevent overfitting by controlling the complexity of a machine learning model.
 It is a way to stop model from memorizing the training data
 
-L1 (Lasso) - pushes some feature weights to zero, effectively removing unimportant features
-L3 (Ridge) - Reduces the feature weights, but rarely make them exactly zero
-Dropout - Used in deep learning randomly disables neurons during training so that network does not become overly dependent on specific neurons
+* L1 (Lasso) - pushes some feature weights to zero, effectively removing unimportant features
+* L2 (Ridge) - Reduces the feature weights, but rarely make them exactly zero
+* Dropout - Used in deep learning randomly disables neurons during training so that network does not become overly dependent on specific neurons
 
-Traditional ML -
-L1     -> Removes features
-L2     -> Shrinks weights
-Elastic Net  -> L1 + L2
-Random Forest -> Combines many models
+** Traditional ML -
 
-For Deep Learning
-Dropout  -> Temporarily remove neurons
-Pruning  -> Remove useless neurons
-Weight Decay  -> L2
+* L1     -> Removes features
+* L2     -> Shrinks weights
+* Elastic Net  -> L1 + L2
+* Random Forest -> Combines many models
+
+** For Deep Learning
+* Dropout  -> Temporarily remove neurons
+* Pruning  -> Remove useless neurons
+* Weight Decay  -> L2
 
 Weight Decay is regularization technique, that penalizes large weight values during training. It encourages the model to keep weights small, reducing overfitting and improving generalization on unseen data.
 
