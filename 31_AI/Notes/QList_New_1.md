@@ -214,6 +214,24 @@ A loss function measures  *how wrong the model's predictions are* . The training
 | **Binary Cross-Entropy**      | Binary classification           | -[y·log(ŷ) + (1-y)·log(1-ŷ)] |
 | **Categorical Cross-Entropy** | Multi-class classification      | -Σ y·log(ŷ)                   |
 | **Huber Loss**                | Regression (robust to outliers) | Hybrid of MSE and MAE            |
+| **Hinge LOss**                | SVM Classification              | 	Penalizes incorrect classifications and predictions that are not sufficiently far from the decision boundary.|
+
+Definition: A loss function measures the difference between the actual output (ground truth) and the predicted output of a machine learning model. During training, the model tries to minimize this loss by updating its parameters using an optimization algorithm such as Gradient Descent.
+
+
+| Problem | Type	Loss Function to Remember |
+| Regression |	MSE, MAE, RMSE, Huber |
+| Binary Classification |	Binary Cross-Entropy |
+| Logistic Regression |	Binary Cross-Entropy / Log Loss |
+| Multiclass Classification	| Categorical Cross-Entropy |
+| SVM	| Hinge Loss |
+| Imbalanced Classification |	Focal Loss |
+| Face Recognition |	Triplet Loss |
+| Similarity Learning |	Contrastive Loss |
+| Count Prediction |	Poisson Loss |
+| Variational Autoencoder |	Reconstruction Loss + KL Divergence |
+
+
 
 ---
 
