@@ -274,6 +274,111 @@ Cross-validation is a technique to evaluate model performance on unseen data and
 | **Example** | 5 folds with random class distribution | Each fold has 90% No and 10% Yes |
 | **Main benefit** | Uses data efficiently for evaluation | More reliable evaluation for imbalanced classification |
 
+Reason	Why it matters
+1. Minority class representation	Ensures minority-class samples are represented in each fold, where feasible.
+2. Reliable evaluation	Makes validation scores more representative and reduces variation caused by uneven class distributions.
+3. Better model comparison	Allows fairer comparison between different models because they are evaluated on similarly distributed folds.
+
+---
+
+# **Handling Imbalanced Datasets – Interview Preparation**
+
+**Q. What is an imbalanced dataset?**
+
+An imbalanced dataset is one where one class has significantly more samples than another class.
+
+**Example:**
+
+In a fraud detection dataset:
+
+- 95% transactions are legitimate.
+- 5% transactions are fraudulent.
+
+Here, the dataset is imbalanced because the fraud class has very few samples.
+
+## **1. Most commonly used techniques**
+
+| Technique                | Type            | How it works                                                                                          |
+| ------------------------ | --------------- | ----------------------------------------------------------------------------------------------------- |
+| **Random Oversampling**  | Oversampling    | Duplicates minority-class samples to balance the dataset.                                             |
+| **SMOTE**                | Oversampling    | Creates synthetic minority-class samples using existing minority samples and their nearest neighbors. |
+| **ADASYN**               | Oversampling    | Generates more synthetic samples around difficult-to-learn minority examples.                         |
+| **Random Undersampling** | Undersampling   | Removes samples from the majority class to balance the dataset.                                       |
+| **Class Weights**        | Algorithm-level | Assigns higher penalties to mistakes on minority-class samples.                                       |
+| **Focal Loss**           | Loss function   | Focuses more on difficult-to-classify examples.                                                       |
+
+## **2. Oversampling vs Undersampling**
+
+| Point             | Oversampling                        | Undersampling                    |
+| ----------------- | ----------------------------------- | -------------------------------- |
+| What it does      | Increases minority samples.         | Decreases majority samples.      |
+| Data loss         | Usually retains majority data.      | May lose useful information.     |
+| Common techniques | SMOTE, ADASYN, Random Oversampling. | Random Undersampling.            |
+| Best when         | Minority samples are limited.       | Majority samples are very large. |
+
+## **3. SMOTE – Very Important Interview Question**
+
+**Q. What is SMOTE?**
+
+SMOTE stands for Synthetic Minority Over-sampling Technique.
+
+It creates new synthetic minority-class samples by interpolating between existing minority samples and their nearest neighbors.
+
+**Example:**
+
+Suppose:
+
+- Majority class = 900 samples.
+- Minority class = 100 samples.
+
+After applying SMOTE, we can generate 800 synthetic minority samples to obtain 900 samples in each class.
+
+Remember
+&#x20;SMOTE generates synthetic data; it does not simply duplicate existing records.
+
+## **4. How do we evaluate an imbalanced dataset?**
+
+Accuracy alone can be misleading.
+
+For example, if 95% of transactions are legitimate, a model that predicts every transaction as legitimate gets 95% accuracy but detects zero fraud.
+
+Use these metrics:
+
+| Metric           | Meaning                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| Precision        | Out of all predicted positives, how many are actually positive?                              |
+| Recall           | Out of all actual positives, how many did the model identify?                                |
+| F1-Score         | Harmonic mean of Precision and Recall.                                                       |
+| ROC-AUC          | Measures the model's ability to distinguish between classes across thresholds.               |
+| PR-AUC           | Measures the precision-recall trade-off; particularly useful for highly imbalanced datasets. |
+| Confusion Matrix | Shows TP, TN, FP and FN.                                                                     |
+
+**Important:** Never apply SMOTE to the entire dataset before splitting. Also, keep validation and test data at their original class distribution to measure real-world performance.
+
+**My suggestion for interviews:** Prepare SMOTE, Class Weights, Oversampling vs Undersampling, Precision vs Recall, and why accuracy is misleading. These are the highest-priority concepts to understand.
+
+---
+
+Q. What is Data Leakage in Machine Learning?
+Definition: Data leakage occurs when information from outside the training data (especially validation or test data) unintentionally gets used during model training.
+
+As a result, the model appears to perform very well during evaluation, but performs poorly on genuinely unseen, real-world data.
+
+In simple words: The model gets access to information it should not have seen during training, so it indirectly gets hints about the answers.
+
+---
+
+## **1. Normalization vs Standardization**
+
+| Point          | Normalization                              | Standardization                       |
+| -------------- | ------------------------------------------ | ------------------------------------- |
+| Meaning        | Scales values to a fixed range             | Scales values around mean 0           |
+| Formula        | \\(\frac{X-X\_{min}}{X\_{max}-X\_{min}}\\) | \\(\frac{X-\mu}{\sigma}\\)            |
+| Typical result | 0 to 1                                     | Mean = 0, SD = 1                      |
+| Range          | Fixed (usually 0–1)                        | No fixed range                        |
+| Outlier impact | Highly sensitive                           | Also affected by outliers             |
+| Use            | When fixed range is required               | Common default for many ML algorithms |
+
 ---
 
 # 2. Generative AI
